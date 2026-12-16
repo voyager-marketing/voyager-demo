@@ -215,9 +215,10 @@ Conventional Commits. Scopes: `theme`, `pattern`, `template`, `style`, `function
 
 ## Brand system
 
-Voyager brand rules live in the design system (below).
-Use `voyager-blocks/assets/design-system/` (token source) for all colors,
-type, and spacing — do not invent new values.
+Voyager brand rules live in the design system, pinned as the `design-system/`
+submodule (voyager-marketing/voyager-design-system, currently v2.18.0). Its
+tokens reach `theme.json` through `wp voyager-demo sync-tokens`. Use those
+tokens for all colors, type, and spacing. Do not invent new values.
 
 ## Key contacts
 
