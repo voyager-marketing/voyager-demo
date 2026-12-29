@@ -40,7 +40,7 @@ voyager_demo_mcp_playground_boot($vd_selected);
     <?php if ('recorded' === $vd_mode) : ?>
         <p class="vd-mcp__mode vd-mcp__mode--recorded">
             <span class="vd-mcp__badge">Recorded</span>
-            <?php esc_html_e('The demo-scoped public endpoint has not shipped yet, so every response below is a real one captured earlier — not a call happening now. Pressing Run makes a genuine request to this site and returns the recording. Nothing is simulated and no latency is invented; when the endpoint goes live, one config value flips this page to real calls and the copy here changes with it.', 'voyager-demo'); ?>
+            <?php esc_html_e('Each answer below is a real one, recorded earlier. Pressing Run sends a request to this site, and this site returns the recording.', 'voyager-demo'); ?>
         </p>
     <?php else : ?>
         <p class="vd-mcp__mode vd-mcp__mode--live">
@@ -145,7 +145,7 @@ voyager_demo_mcp_playground_boot($vd_selected);
 
     <noscript>
         <p class="vd-mcp__mode">
-            <?php esc_html_e('This console needs JavaScript to switch tools and make calls — it is a client talking to an API, so there is no meaningful no-JS version. The request shapes above are accurate and callable yourself; the /abilities/ page lists every ability on this site with its full input and output schema, and needs no JavaScript at all.', 'voyager-demo'); ?>
+            <?php esc_html_e('This console needs JavaScript to switch tools and make calls. The request shapes above are accurate and callable yourself; the /abilities/ page lists every ability on this site with its full input and output schema, and needs no JavaScript at all.', 'voyager-demo'); ?>
         </p>
     </noscript>
 

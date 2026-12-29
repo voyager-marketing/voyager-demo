@@ -17,7 +17,7 @@ if (! defined('ABSPATH')) {
     exit;
 }
 
-define('VOYAGER_DEMO_VERSION', '0.1.0');
+define('VOYAGER_DEMO_VERSION', '0.2.0');
 define('VOYAGER_DEMO_PATH', get_stylesheet_directory());
 define('VOYAGER_DEMO_URI', get_stylesheet_directory_uri());
 define('VOYAGER_DEMO_DS_PATH', VOYAGER_DEMO_PATH . '/design-system');
@@ -31,6 +31,8 @@ define('VOYAGER_DEMO_DS_PATH', VOYAGER_DEMO_PATH . '/design-system');
 if (is_readable(VOYAGER_DEMO_DS_PATH . '/scripts/sync-tokens.php')) {
     require_once VOYAGER_DEMO_DS_PATH . '/scripts/sync-tokens.php';
 }
+
+require_once VOYAGER_DEMO_PATH . '/inc/suite.php';
 
 /**
  * Design-system version for cache-busting; theme version when the
@@ -387,11 +389,11 @@ add_action('init', 'voyager_demo_register_showcase_cpt');
 // The only archive this theme exposes is /showcases/ — "Archives:" is noise there.
 add_filter('get_the_archive_title_prefix', '__return_empty_string');
 
-// /ecosystem-value/ became /why-voyager/ (audit 2026-08-05). Core's old-slug
+// /ecosystem-value/ became /why-voyager/ (audit 2026-08-05), now the front page. Core's old-slug
 // redirect skips hierarchical post types, so the 301 lives here.
 add_action('template_redirect', function () {
     if (is_404() && str_starts_with((string) ($_SERVER['REQUEST_URI'] ?? ''), '/ecosystem-value')) {
-        wp_safe_redirect(home_url('/why-voyager/'), 301);
+        wp_safe_redirect(home_url('/'), 301);
         exit;
     }
 });
@@ -493,6 +495,9 @@ function voyager_demo_get_showcase_seeds(): array {
         }
     }
 
+    // Parents before children, whatever their file names.
+    usort($seeds, static fn (array $a, array $b): int => empty($a['parent']) === empty($b['parent']) ? 0 : (empty($a['parent']) ? -1 : 1));
+
     return $seeds;
 }
 
@@ -507,9 +512,8 @@ function voyager_demo_get_showcase_seeds(): array {
 function voyager_demo_seed_showcase(array $seed) {
     $post_type = (string) ($seed['post_type'] ?? 'vd_showcase');
 
-    // A child page names its parent's path. Seeds load in file name order,
-    // so a parent's seed file sorts first (open-blocks.php before
-    // open-blocks-sections.php).
+    // A child page names its parent's path. voyager_demo_get_showcase_seeds()
+    // puts parents first.
     $parent = 0;
     if (! empty($seed['parent'])) {
         $parent_post = get_page_by_path((string) $seed['parent'], OBJECT, $post_type);
@@ -563,130 +567,6 @@ function voyager_demo_binding_live(string $source): bool {
     return class_exists('WP_Block_Bindings_Registry')
         && \WP_Block_Bindings_Registry::get_instance()->is_registered($source);
 }
-
-/**
- * Serialized block markup for the /abilities/ registry listing.
- *
- * Enumerates every ability registered through the core Abilities API
- * (WP 6.9+), grouped by category. The transient stores the rendered
- * markup keyed to a hash of the registered ability names, so any
- * registration change invalidates it on the next request without
- * waiting for the TTL; plugin (de)activation purges it outright.
- *
- * @return string Serialized block markup, or a notice if the API is absent.
- */
-function voyager_demo_abilities_markup(): string {
-    if (! function_exists('wp_get_abilities')) {
-        return '<!-- wp:paragraph --><p>' . esc_html__('The Abilities API is not available on this install (requires WordPress 6.9+).', 'voyager-demo') . '</p><!-- /wp:paragraph -->';
-    }
-
-    $abilities = wp_get_abilities();
-    $hash      = md5(implode('|', array_keys($abilities)));
-    $cached    = get_transient('voyager_demo_abilities_markup');
-
-    if (is_array($cached) && ($cached['hash'] ?? '') === $hash) {
-        return (string) $cached['html'];
-    }
-
-    $by_category = [];
-    foreach ($abilities as $ability) {
-        $by_category[$ability->get_category()][] = $ability;
-    }
-    ksort($by_category);
-
-    $category_labels = [];
-    if (function_exists('wp_get_ability_categories')) {
-        foreach (wp_get_ability_categories() as $slug => $category) {
-            if (is_object($category) && method_exists($category, 'get_label')) {
-                $category_labels[is_string($slug) ? $slug : $category->get_slug()] = $category->get_label();
-            }
-        }
-    }
-
-    $html = '<!-- wp:heading {"level":1,"fontSize":"3xl","style":{"typography":{"letterSpacing":"-0.03em"}}} --><h1 class="wp-block-heading has-3-xl-font-size" style="letter-spacing:-0.03em">'
-        . esc_html__('The ability registry, live', 'voyager-demo')
-        . '</h1><!-- /wp:heading -->';
-
-    $html .= '<!-- wp:paragraph {"textColor":"fg-4","fontSize":"sm"} --><p class="has-fg-4-color has-text-color has-sm-font-size">'
-        . sprintf(
-            /* translators: 1: ability count, 2: category count */
-            esc_html__('%1$d abilities in %2$d categories, enumerated live from this site\'s registry on every change. Nothing on this page is hand-maintained.', 'voyager-demo'),
-            count($abilities),
-            count($by_category)
-        )
-        . '</p><!-- /wp:paragraph -->';
-
-    foreach ($by_category as $category => $items) {
-        $label = $category_labels[$category] ?? ucwords(str_replace('-', ' ', $category));
-
-        $html .= '<!-- wp:heading {"level":2,"fontSize":"2xl"} --><h2 class="wp-block-heading has-2-xl-font-size">'
-            . esc_html($label)
-            . ' <code>' . esc_html($category) . '</code></h2><!-- /wp:heading -->';
-
-        foreach ($items as $ability) {
-            $annotations = (array) ($ability->get_meta_item('annotations') ?? []);
-            $badges      = [];
-            if (! empty($annotations['readonly'])) {
-                $badges[] = 'read-only';
-            } elseif (array_key_exists('readonly', $annotations)) {
-                $badges[] = 'writes';
-            }
-            if (! empty($annotations['destructive'])) {
-                $badges[] = 'destructive';
-            }
-            if (! empty($annotations['idempotent'])) {
-                $badges[] = 'idempotent';
-            }
-            $mcp = (array) ($ability->get_meta_item('mcp') ?? []);
-            if (! empty($mcp['public'])) {
-                $badges[] = 'MCP public';
-            }
-            if (! empty($ability->get_meta_item('experimental'))) {
-                $badges[] = 'experimental';
-            }
-
-            $html .= '<!-- wp:heading {"level":3,"fontSize":"lg"} --><h3 class="wp-block-heading has-lg-font-size"><code>'
-                . esc_html($ability->get_name()) . '</code> — ' . esc_html($ability->get_label())
-                . '</h3><!-- /wp:heading -->';
-
-            if ($badges) {
-                $html .= '<!-- wp:paragraph {"textColor":"fg-5","fontSize":"label"} --><p class="has-fg-5-color has-text-color has-label-font-size">'
-                    . esc_html(implode(' · ', $badges))
-                    . '</p><!-- /wp:paragraph -->';
-            }
-
-            $html .= '<!-- wp:paragraph {"textColor":"fg-3"} --><p class="has-fg-3-color has-text-color">'
-                . esc_html($ability->get_description())
-                . '</p><!-- /wp:paragraph -->';
-
-            foreach (['input' => $ability->get_input_schema(), 'output' => $ability->get_output_schema()] as $which => $schema) {
-                if (empty($schema)) {
-                    continue;
-                }
-                $json  = wp_json_encode($schema, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
-                $html .= '<!-- wp:details --><details class="wp-block-details"><summary>'
-                    . esc_html(sprintf('%s schema', ucfirst($which)))
-                    . '</summary><!-- wp:code --><pre class="wp-block-code"><code>'
-                    . esc_html((string) $json)
-                    . '</code></pre><!-- /wp:code --></details><!-- /wp:details -->';
-            }
-        }
-    }
-
-    set_transient('voyager_demo_abilities_markup', ['hash' => $hash, 'html' => $html], 15 * MINUTE_IN_SECONDS);
-
-    return $html;
-}
-
-/**
- * Purge the abilities listing cache when the registry can change shape.
- */
-function voyager_demo_purge_abilities_cache(): void {
-    delete_transient('voyager_demo_abilities_markup');
-}
-add_action('activated_plugin', 'voyager_demo_purge_abilities_cache');
-add_action('deactivated_plugin', 'voyager_demo_purge_abilities_cache');
-add_action('switch_theme', 'voyager_demo_purge_abilities_cache');
 
 /*
  * =========================================================================
@@ -851,7 +731,7 @@ function voyager_demo_mcp_rest_call(\WP_REST_Request $request) {
         if (! is_array($tool['recorded'])) {
             return new \WP_Error(
                 'voyager_demo_mcp_missing_fixture',
-                __('This tool has no readable recorded response — its fixture JSON is malformed.', 'voyager-demo'),
+                __('This tool has no readable recorded response. Its fixture JSON is malformed.', 'voyager-demo'),
                 ['status' => 500]
             );
         }
@@ -978,7 +858,7 @@ function voyager_demo_mcp_playground_boot(string $selected): void {
         'runLabel'    => __('Run this call', 'voyager-demo'),
         'callingLabel' => __('Calling…', 'voyager-demo'),
         /* translators: %1$s: round-trip milliseconds. */
-        'recordedLatency' => __('%1$s ms round trip to this site — real transport, recorded payload. No tool ran.', 'voyager-demo'),
+        'recordedLatency' => __('%1$s ms round trip to this site. The answer is a recording.', 'voyager-demo'),
         /* translators: 1: upstream milliseconds, 2: round-trip milliseconds. */
         'liveLatency' => __('%1$s ms at the endpoint, %2$s ms round trip.', 'voyager-demo'),
         'failedLabel' => __('Call failed:', 'voyager-demo'),

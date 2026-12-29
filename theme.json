@@ -230,7 +230,10 @@
                     "slug": "voyager-aurora",
                     "name": "Voyager Aurora",
                     "gradient": "linear-gradient(135deg, #9B1750 0%, #8B5CF6 100%)"
-                }
+                },
+                { "slug": "voyager-primary", "name": "Voyager Magenta (alias)", "gradient": "linear-gradient(135deg, #08071A 0%, #9B1750 60%, #E6317A 100%)" },
+                { "slug": "purple-pink", "name": "Voyager Aurora (alias)", "gradient": "linear-gradient(135deg, #9B1750 0%, #8B5CF6 100%)" },
+                { "slug": "heat", "name": "Voyager Magenta, warm (alias)", "gradient": "linear-gradient(135deg, #08071A 0%, #9B1750 60%, #E6317A 100%)" }
             ],
             "duotone": [
                 {
@@ -455,7 +458,16 @@
                         "min": "56px",
                         "max": "120px"
                     }
-                }
+                },
+                { "slug": "x-small", "name": "label (alias)", "size": "13px" },
+                { "slug": "small", "name": "sm (alias)", "size": "15px" },
+                { "slug": "medium", "name": "md (alias)", "size": "17px", "fluid": { "min": "16px", "max": "17px" } },
+                { "slug": "large", "name": "lg (alias)", "size": "20px", "fluid": { "min": "17px", "max": "20px" } },
+                { "slug": "x-large", "name": "xl (alias)", "size": "24px", "fluid": { "min": "20px", "max": "24px" } },
+                { "slug": "xx-large", "name": "2xl (alias)", "size": "32px", "fluid": { "min": "26px", "max": "32px" } },
+                { "slug": "headline", "name": "3xl (alias)", "size": "44px", "fluid": { "min": "32px", "max": "44px" } },
+                { "slug": "display", "name": "4xl (alias)", "size": "60px", "fluid": { "min": "40px", "max": "60px" } },
+                { "slug": "display-large", "name": "5xl (alias)", "size": "84px", "fluid": { "min": "48px", "max": "84px" } }
             ]
         },
         "spacing": {
@@ -539,7 +551,14 @@
                     "slug": "11",
                     "name": "11",
                     "size": "160px"
-                }
+                },
+                { "slug": "small", "name": "small (alias)", "size": "12px" },
+                { "slug": "medium", "name": "medium (alias)", "size": "24px" },
+                { "slug": "large", "name": "large (alias)", "size": "32px" },
+                { "slug": "x-large", "name": "x-large (alias)", "size": "48px" },
+                { "slug": "xx-large", "name": "xx-large (alias)", "size": "64px" },
+                { "slug": "xxx-large", "name": "xxx-large (alias)", "size": "96px" },
+                { "slug": "xxxx-large", "name": "xxxx-large (alias)", "size": "128px" }
             ]
         },
         "custom": {
@@ -1595,6 +1614,14 @@
         }
     },
     "styles": {
+        "spacing": {
+            "padding": {
+                "top": "0",
+                "right": "var:preset|spacing|50",
+                "bottom": "0",
+                "left": "var:preset|spacing|50"
+            }
+        },
         "color": {
             "background": "var(--wp--preset--color--bg-canvas)",
             "text": "var(--wp--preset--color--fg-2)"

@@ -42,6 +42,7 @@ feature density that would feel obnoxious on a client site.
 - style.css          ← theme metadata
 - theme.json         ← design tokens (Voyager v2 palette + fluid type scale)
 - functions.php      ← theme setup, voyager/pulse binding, vd_showcase CPT
+- inc/               ← the suite showcase: inc/suite.php (data, map, galleries, workflows, previews, redirects) and one view per page in inc/views/
 - templates/         ← block templates (HTML)
 - parts/             ← header / footer
 - patterns/          ← voyager-demo/* showcase patterns (PHP)
@@ -58,9 +59,12 @@ feature density that would feel obnoxious on a client site.
 `vendor/`, `node_modules/`, `.github/workflows/` (except
 `button-contrast.yml`, the single exception VOY-1887 authorized)
 
-Two other workflows changed with the maintainers' sign-off (2026-11-08) and
-stay off-limits without it: `deploy.yml` reads the deploy host, SSH user and
-path from the `DEMO_HOST`, `DEMO_USER` and `DEMO_PATH` Actions secrets, and
+Two other workflows changed with the maintainers' sign-off and stay off-limits
+without it: `deploy.yml` ships this theme and nothing else (plugins and the
+parent theme update on the site from their own releases), and reads the deploy
+host, SSH user and path from the `DEMO_HOST`, `DEMO_USER` and `DEMO_PATH`
+Actions secrets. A new top-level theme directory has to be added to its copy
+list.
 `secret-scan.yml` runs gitleaks over the commits each pull request and each
 push to main adds (run it by hand to scan the whole history).
 
@@ -87,43 +91,61 @@ Run it locally with `node .github/actions/button-contrast/run.mjs` (needs `gh`
 logged in, since the parent zip is private); `--known-bad` plants the control
 and must exit 1.
 
-## Showcase pages (vd_showcase CPT)
+## How the showcase is built
 
-Each showcase is a navigable demo page exercising one slice of the suite.
-Renders via `single-vd_showcase.html` by default.
+Every page is one line in WordPress: a pattern reference. The pattern is one
+line too, a `voyager-demo/view` block that prints `inc/views/<name>.php`. So the
+words ship with the theme, and a deploy updates every page without a content
+write.
 
-| Showcase | Pattern(s) consumed |
-|---|---|
-| Bindings | voyager-demo/bindings-showcase |
-| Tech ecosystem | voyager-demo/tech-ecosystem |
-| AI agents | voyager-demo/agent-system |
-| AI capabilities | voyager-demo/tech-capabilities |
-| Pulse (live stats) | voyager-demo/ecosystem-pulse |
-| Design system | voyager-demo/design-showcase |
-| Behind the build | voyager-demo/behind-the-build |
-| AI marketplace (CS) | voyager-demo/ai-marketplace |
-| Open source | voyager-demo/open-source |
-
-Add new showcases by creating a vd_showcase post — the template renders title,
-excerpt, body, then bottom CTA.
-
-## Standalone pages (seeds/pages/, post_type=page)
-
-Not every demo fits the vd_showcase shape. Three pages are seeded as regular
-Pages by the same `wp voyager-demo seed-showcases` command:
-
-| Page | Seed | Renders |
+| Page | Pattern | View |
 |---|---|---|
-| /abilities/ | seeds/pages/abilities.php | voyager-demo/abilities-registry — live `wp_get_abilities()` |
-| /mcp-playground/ | seeds/pages/mcp-playground.php | voyager-demo/mcp-playground — interactive tool console |
-| /open-blocks/ | seeds/pages/open-blocks.php | Voyager Open Blocks product page, built from the pack's own patterns and blocks. Its pattern stage switch is wired at render time in functions.php (`vd-stage*` classes) over the `section-light` group style in theme.json. Its copy buttons (`vd-ob-copy`, `vd-ob-copy-for-<item>`, `vd-ob-copy-markup`, `vd-ob-copy-prompt`) are wired the same way: functions.php reads each pattern's markup from the registry and assets/js/open-blocks-copy.js reveals the buttons |
+| / | voyager-demo/suite-home | home |
+| /suite/ and /suite/{ai,orbit,blocks,core,theme}/ | voyager-demo/suite-* | index, ai, orbit, blocks, core, theme |
+| /blocks/ | voyager-demo/block-gallery | block-gallery |
+| /patterns/ | voyager-demo/pattern-gallery | pattern-gallery |
+| /workflows/ | voyager-demo/workflows | workflows (steps in seeds/workflows.php) |
+| /playground/ | voyager-demo/playground | playground |
+| /abilities/ | voyager-demo/abilities-registry | abilities |
+| /block-bindings/ | voyager-demo/bindings-showcase | bindings |
+| /personalization-demo/ | voyager-demo/demo-personalization | personal |
+| /showcase/pulse/ | voyager-demo/ecosystem-pulse | pulse |
+| /showcase/behind-the-build/ | voyager-demo/behind-the-build | build |
+| /showcase/open-source/ | voyager-demo/open-source | open-source |
 
-Deploy does not run the seeder, so demo gets a seed's markup through the
-Voyager MCP content tools (`wp_upsert_content`). Keep `--` out of block-comment
-JSON in a seed: the upsert path stores it as `u002du002d` (see the header of
+Rules that keep it true:
+
+- Counts, versions and lists come from the registries when the page loads. Do
+  not type one into a view or a seed.
+- Use the view block, not markup, in these patterns. Listing patterns runs every
+  pattern file, so a pattern that lists patterns loops until memory runs out.
+- WordPress keeps a theme's pattern list until the theme version changes. Bump
+  `Version` in style.css when you add a pattern file. The deploy also clears it.
+- A block's demo is `seeds/blocks/<slug>.html`. A new block shows up without one,
+  marked as having no demo yet.
+- `/preview/<block|pattern|style>/<slug>/` renders one item for the galleries. It
+  is noindex and has no rewrite rule.
+- Pages this structure replaced redirect through `VOYAGER_DEMO_MOVED` in
+  inc/suite.php. The posts are still in the database: remove a line to bring one
+  back.
+- theme.json carries the older size names (`small` to `xxxx-large`, `x-small` to
+  `display-large`) as aliases, because the Blocks patterns use them. Names ending
+  in "(alias)" are left out of the token counts.
+
+`wp voyager-demo seed-showcases` creates every page from `seeds/pages/` and
+`seeds/showcases/`. Deploy does not run it, so a new page is created on demo
+through the Voyager MCP content tools. Keep `--` out of block-comment JSON in a
+seed: the upsert path stores it as `u002du002d` (see the header of
 `seeds/pages/open-blocks.php`). Pages not yet launched are listed in
 `VOYAGER_DEMO_HELD_PAGES` in functions.php, which noindexes them and keeps them
 out of the sitemap; launching one is removing its slug from that list.
+
+/open-blocks/ is built from the pack's own patterns and blocks. Its pattern stage
+switch is wired at render time in functions.php (`vd-stage*` classes) over the
+`section-light` group style in theme.json. Its copy buttons (`vd-ob-copy`,
+`vd-ob-copy-for-<item>`, `vd-ob-copy-markup`, `vd-ob-copy-prompt`) are wired the
+same way: functions.php reads each pattern's markup from the registry and
+assets/js/open-blocks-copy.js reveals the buttons.
 
 ### MCP playground — fixture vs live
 
@@ -173,22 +195,9 @@ element context. Both choices are load-bearing.
 
 ## Pattern library
 
-All showcase patterns use the `voyager-demo/<slug>` prefix. Reusable patterns
+This theme's own patterns use the `voyager-demo/<slug>` prefix. Reusable patterns
 (hero, cta, logos, testimonials, contact, faq) come from the `voyager-blocks`
-plugin via `voyager/<slug>`.
-
-| Pattern | Slug | Notes |
-|---|---|---|
-| Block bindings showcase | voyager-demo/bindings-showcase | Every binding source |
-| Design system showcase | voyager-demo/design-showcase | Premium component reel |
-| Voyager platform diagram | voyager-demo/tech-ecosystem | Architecture view |
-| Live ecosystem stats | voyager-demo/ecosystem-pulse | Consumes voyager/pulse |
-| AI agent system | voyager-demo/agent-system | Orbit ability orchestration |
-| AI capabilities | voyager-demo/tech-capabilities | What AI does for businesses |
-| AI marketplace (teaser) | voyager-demo/ai-marketplace | Coming soon |
-| Open source / community | voyager-demo/open-source | GitHub linkout |
-| Behind the build | voyager-demo/behind-the-build | Technical deep dive |
-| MCP playground | voyager-demo/mcp-playground | Interactivity API tool console |
+plugin via `voyager/<slug>`, and /patterns/ shows all of them.
 
 ## Block bindings
 
