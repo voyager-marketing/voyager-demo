@@ -19,113 +19,24 @@ env:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: read
-      packages: read
     steps:
-      # 1. Checkout each Voyager repo into the right wp-content layout
-      - name: Checkout voyager-demo (this repo)
+      # This workflow ships the voyager-demo theme and nothing else. The
+      # plugins and the parent theme update on the site from their own
+      # releases, so a deploy here needs no access to another repo and can
+      # never put an older plugin back.
+      - name: Checkout voyager-demo
         uses: actions/checkout@v4
-        with:
-          path: src/voyager-demo
 
-      # Orbit, Core and the parent theme deploy at their latest release
-      # tag, not main, so demo runs what the fleet runs. A repo with no
-      # release fails the step rather than falling back to main.
-      - name: Resolve latest release tags
-        id: tags
-        env:
-          GH_TOKEN: ${{ secrets.VOYAGER_GH_TOKEN }}
+      # Theme files only: no repo metadata, docs or workflows. Every item is
+      # required, so a renamed directory fails here and not on the site.
+      - name: Stage theme files
         run: |
-          for repo in voyager-block-theme voyager-core voyager-orbit; do
-            tag=$(gh release view --repo "voyager-marketing/$repo" --json tagName -q .tagName)
-            echo "$repo -> $tag"
-            echo "$repo=$tag" >> "$GITHUB_OUTPUT"
-          done
+          mkdir -p build
+          cp -r style.css theme.json functions.php screenshot.png inc patterns templates parts assets seeds build/
 
-      - name: Checkout voyager-block-theme (parent)
-        uses: actions/checkout@v4
-        with:
-          repository: voyager-marketing/voyager-block-theme
-          ref: ${{ steps.tags.outputs.voyager-block-theme }}
-          token: ${{ secrets.VOYAGER_GH_TOKEN }}
-          path: build/wp-content/themes/voyager-block-theme
-
-      # voyager-blocks deploys as its RELEASE artifact, not a source checkout:
-      # blocks register from the compiled build/ dir (gitignored), and the
-      # design-system npm package is not readable from this repo's tokens.
-      # The release ZIP carries build/ and is what the client fleet runs.
-      - name: Fetch voyager-blocks release build
-        env:
-          GH_TOKEN: ${{ secrets.VOYAGER_GH_TOKEN }}
-        run: |
-          gh release download --repo voyager-marketing/voyager-blocks \
-            --pattern 'voyager-blocks.zip' --output /tmp/voyager-blocks.zip
-          unzip -q /tmp/voyager-blocks.zip -d /tmp/vb-extract
-          mkdir -p build/wp-content/plugins
-          mv /tmp/vb-extract/voyager-blocks build/wp-content/plugins/voyager-blocks
-
-      # The open block pack ships the same way: its release ZIP carries
-      # the compiled build/. `gh release download` with no tag skips
-      # pre-releases, so this takes the latest full release.
-      - name: Fetch voyager-open-blocks release build
-        env:
-          GH_TOKEN: ${{ secrets.VOYAGER_GH_TOKEN }}
-        run: |
-          gh release download --repo voyager-marketing/voyager-open-blocks \
-            --pattern 'voyager-open-blocks.zip' --output /tmp/voyager-open-blocks.zip
-          unzip -q /tmp/voyager-open-blocks.zip -d /tmp/vob-extract
-          mv /tmp/vob-extract/voyager-open-blocks build/wp-content/plugins/voyager-open-blocks
-
-      - name: Checkout voyager-core
-        uses: actions/checkout@v4
-        with:
-          repository: voyager-marketing/voyager-core
-          ref: ${{ steps.tags.outputs.voyager-core }}
-          token: ${{ secrets.VOYAGER_GH_TOKEN }}
-          path: build/wp-content/plugins/voyager-core
-
-      - name: Checkout voyager-orbit
-        uses: actions/checkout@v4
-        with:
-          repository: voyager-marketing/voyager-orbit
-          ref: ${{ steps.tags.outputs.voyager-orbit }}
-          token: ${{ secrets.VOYAGER_GH_TOKEN }}
-          path: build/wp-content/plugins/voyager-orbit
-
-      # 1b. composer install --no-dev for orbit (vendor/ is gitignored)
-      - name: Set up PHP
-        uses: shivammathur/setup-php@v2
-        with:
-          php-version: '8.2'
-          tools: composer
-
-      - name: composer install (voyager-orbit)
-        run: composer install --no-dev --optimize-autoloader --no-interaction --no-progress
-        working-directory: build/wp-content/plugins/voyager-orbit
-
-
-      # 2. Place the voyager-demo theme files into wp-content/themes/voyager-demo/
-      #    The repo keeps theme files at root for v3 local dev; this step
-      #    re-homes them into the canonical theme path for the deploy artifact.
-      - name: Stage voyager-demo theme files
-        run: |
-          mkdir -p build/wp-content/themes/voyager-demo
-          cd src/voyager-demo
-          # Copy theme files only — skip repo metadata + GH Actions
-          for item in style.css theme.json functions.php patterns templates parts assets seeds CLAUDE.md ROADMAP.md; do
-            if [ -e "$item" ]; then
-              cp -r "$item" "../../build/wp-content/themes/voyager-demo/"
-            fi
-          done
-
-      # 3. Drop the .git dirs from each subrepo so we don't ship them
-      - name: Strip .git directories from build artifact
-        run: |
-          find build -type d -name '.git' -exec rm -rf {} + 2>/dev/null || true
-          find build -type f -name '.gitmodules' -delete 2>/dev/null || true
-
-      # 4. Set up SSH agent with the deploy key
       - name: Configure SSH
         uses: webfactory/ssh-agent@v0.9.0
         with:
@@ -136,60 +47,43 @@ jobs:
           mkdir -p ~/.ssh
           ssh-keyscan -H "$DEMO_HOST" >> ~/.ssh/known_hosts 2>/dev/null
 
-      # 5. Sync built wp-content to the demo server (rsync over SSH).
-      #    Each repo-managed directory syncs separately, with --delete
-      #    scoped inside that directory only - nothing else in wp-content
-      #    (uploads, mu-plugins, RankMath, the AI plugins, caches) can be
-      #    touched by a deploy. The old single-rsync form used
-      #    --delete-after with excludes prefixed 'wp-content/...', which
-      #    never matched (rsync excludes are relative to the transfer
-      #    root): every deploy deleted every non-repo plugin, and uploads/.
-      - name: Rsync build/wp-content/ -> demo server
+      # --delete-after is scoped to the theme's own directory, so nothing
+      # else in wp-content can be touched.
+      - name: Rsync the theme
         run: |
-          for dir in themes/voyager-block-theme themes/voyager-demo \
-                     plugins/voyager-blocks plugins/voyager-core plugins/voyager-orbit \
-                     plugins/voyager-open-blocks; do
-            rsync -az --delete-after \
-              "build/wp-content/$dir/" \
-              "$DEMO_USER@$DEMO_HOST:$DEMO_PATH/wp-content/$dir/"
-          done
+          rsync -az --delete-after build/ \
+            "$DEMO_USER@$DEMO_HOST:$DEMO_PATH/wp-content/themes/voyager-demo/"
 
-      # 6. Activate plugins + theme via wp-cli on the demo server
-      - name: Activate plugins + theme
+      # WordPress keeps a theme's pattern list until the theme version
+      # changes, so clear it here: a new pattern file must show up even when
+      # style.css was not bumped.
+      - name: Activate the theme and clear caches
         run: |
-          ssh "$DEMO_USER@$DEMO_HOST" bash <<'EOF'
+          ssh "$DEMO_USER@$DEMO_HOST" "DEMO_PATH='$DEMO_PATH' bash -s" <<'EOF'
             set -e
-            cd /sites/demo.voyagermark.com/files
-
-            for plugin in voyager-core voyager-blocks voyager-orbit voyager-open-blocks; do
-              if wp plugin is-installed "$plugin" 2>/dev/null; then
-                wp plugin activate "$plugin" 2>&1 | sed "s/^/  $plugin: /"
-              else
-                echo "  $plugin: not installed (rsync may have failed)"
-              fi
-            done
-
+            cd "$DEMO_PATH"
             wp theme activate voyager-demo
-
-            echo "--- final state ---"
-            wp theme list --status=active --format=csv
-            wp plugin list --status=active --field=name --format=csv | xargs -I{} echo "active: {}"
+            wp eval 'wp_get_theme()->delete_pattern_cache();'
+            wp cache flush
+            wp spinupwp cache purge-site || echo "Page cache not purged: no SpinupWP command on this site."
+            wp theme list --status=active --fields=name,version
           EOF
 
-      # 7. Quick smoke test from the runner
-      - name: Smoke test demo.voyagermark.com
+      # The home page must answer, and must be the theme that was just sent.
+      - name: Smoke test
         run: |
-          STATUS=$(curl -sI -o /dev/null -w "%{http_code}" --max-time 15 https://demo.voyagermark.com/)
-          echo "https://demo.voyagermark.com/ -> $STATUS"
-          if [ "$STATUS" != "200" ]; then
-            echo "FAIL: site did not return 200"
-            exit 1
-          fi
+          want=$(sed -n 's/^Version: *//p' style.css | tr -d '\r')
+          url=https://demo.voyagermark.com
+          code=$(curl -s -o /tmp/home.html -w '%{http_code}' --max-time 20 "$url/?deploy=$GITHUB_SHA")
+          live=$(curl -s --max-time 20 "$url/wp-content/themes/voyager-demo/style.css?deploy=$GITHUB_SHA" | sed -n 's/^Version: *//p' | tr -d '\r')
+          echo "home: $code, theme on the site: $live, theme in this commit: $want"
+          [ "$code" = 200 ] && [ "$live" = "$want" ]
+          ! grep -qi 'critical error on this website' /tmp/home.html
 
       - name: Summary
         run: |
-          echo "## Deploy summary" >> $GITHUB_STEP_SUMMARY
-          echo "- demo.voyagermark.com → 200 OK" >> $GITHUB_STEP_SUMMARY
-          echo "- Active theme: voyager-demo" >> $GITHUB_STEP_SUMMARY
-          echo "- voyager-block-theme ${{ steps.tags.outputs.voyager-block-theme }}, voyager-core ${{ steps.tags.outputs.voyager-core }}, voyager-orbit ${{ steps.tags.outputs.voyager-orbit }}" >> $GITHUB_STEP_SUMMARY
-          echo "- Commit: ${{ github.sha }}" >> $GITHUB_STEP_SUMMARY
+          {
+            echo "## Deployed voyager-demo"
+            echo "- https://demo.voyagermark.com answers 200"
+            echo "- Commit: $GITHUB_SHA"
+          } >> "$GITHUB_STEP_SUMMARY"

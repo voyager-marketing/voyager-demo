@@ -1,6 +1,6 @@
 # Voyager Demo — Roadmap
 
-> Last updated: 2026-05-01
+> Last updated: 2026-12-29
 
 ## Mission
 
@@ -18,15 +18,15 @@ recruitment; developer-evaluator landing pad.
 - [x] vd_showcase CPT registered
 - [x] front-page.html orchestrates the full showcase reel
 - [x] page-showcase + single-vd_showcase templates
-- [ ] Repo created: voyager-marketing/voyager-demo
-- [ ] DNS + SpinupWP for demo.voyagermark.com
-- [ ] First deploy
+- [x] Repo created: voyager-marketing/voyager-demo
+- [x] DNS + SpinupWP for demo.voyagermark.com
+- [x] First deploy
 
 ## Phase 1 — Showcase content (sprint 1)
 
 - [ ] Author 9 vd_showcase entries (one per pattern reel above)
-- [ ] Demo navigation: top-nav + footer link to /showcases/
-- [ ] Hero section: brand-on-brand intro that frames "what is Voyager"
+- [x] Demo navigation: top-nav + footer link to /showcases/
+- [x] Hero section: brand-on-brand intro that frames "what is Voyager"
 - [x] Live MCP playground link (voyager-mcp-server) — page shipped at
       /mcp-playground/ (TK-2162); serves recorded responses until the
       demo-scoped public endpoint exists, then one config value flips it live
@@ -38,15 +38,15 @@ recruitment; developer-evaluator landing pad.
 - [ ] Lead capture: contact form for partner-agency inquiries
 - [ ] Pricing teaser for the (eventually licensable) suite
 - [ ] Case study cards: real Voyager-built client sites
-- [ ] "Try it yourself" — Playground-launched demo WordPress instance
+- [x] "Try it yourself" — Playground-launched demo WordPress instance
 - [ ] Newsletter: dev-flavored, ecosystem-focused
 
 ## Phase 3 — Developer enablement (sprint 3)
 
 - [ ] /docs/ pulled from voyager-blocks plugin DESIGN-SYSTEM.md
-- [ ] /abilities/ — auto-generated from Orbit ability registry
-- [ ] /blocks/ — auto-generated from voyager-blocks block.json files
-- [ ] /patterns/ — visual gallery of all voyager/* + voyager-demo/* patterns
+- [x] /abilities/ — auto-generated from Orbit ability registry
+- [x] /blocks/ — auto-generated from voyager-blocks block.json files
+- [x] /patterns/ — visual gallery of all voyager/* + voyager-demo/* patterns
 - [ ] GitHub repo links + open-source contribution guide
 
 ## Phase 4 — Recurring engagement
