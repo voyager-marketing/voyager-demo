@@ -8,7 +8,7 @@
 declare(strict_types=1);
 
 return [
-    'slug'       => 'patterns',
+    'slug'       => 'pattern-gallery',
     'post_type'  => 'page',
     'title'      => 'Patterns',
     'excerpt'    => 'Browse every Voyager pattern, live.',

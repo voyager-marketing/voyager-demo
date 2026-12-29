@@ -103,7 +103,7 @@ write.
 | / | voyager-demo/suite-home | home |
 | /suite/ and /suite/{ai,orbit,blocks,core,theme}/ | voyager-demo/suite-* | index, ai, orbit, blocks, core, theme |
 | /blocks/ | voyager-demo/block-gallery | block-gallery |
-| /patterns/ | voyager-demo/pattern-gallery | pattern-gallery |
+| /pattern-gallery/ | voyager-demo/pattern-gallery | pattern-gallery |
 | /workflows/ | voyager-demo/workflows | workflows (steps in seeds/workflows.php) |
 | /playground/ | voyager-demo/playground | playground |
 | /abilities/ | voyager-demo/abilities-registry | abilities |
@@ -123,6 +123,8 @@ Rules that keep it true:
   `Version` in style.css when you add a pattern file. The deploy also clears it.
 - A block's demo is `seeds/blocks/<slug>.html`. A new block shows up without one,
   marked as having no demo yet.
+- Do not name a page `patterns`, `parts` or `assets`. The web server has
+  directories with those names and answers 403 before WordPress runs.
 - `/preview/<block|pattern|style>/<slug>/` renders one item for the galleries. It
   is noindex and has no rewrite rule.
 - Pages this structure replaced redirect through `VOYAGER_DEMO_MOVED` in
@@ -177,9 +179,8 @@ an invented example, and comes from one of two places by design:
 `arguments` is omitted entirely for tools that take none, so what the proxy puts
 on the wire is byte-identical to the request preview the page renders.
 
-**Re-record before launch.** The three demo payloads name `voyager-demo.test`
-because that is where the build runs today; capture them again on
-demo.voyagermark.com so permalinks and counts match. If the endpoint's envelope
+**Re-record when the site moves on.** The three demo payloads were captured on
+demo.voyagermark.com on 2026-12-29. If the endpoint's envelope
 differs from `{abilityVersion, data}` they go stale silently and only a re-record
 catches it.
 
@@ -197,7 +198,7 @@ element context. Both choices are load-bearing.
 
 This theme's own patterns use the `voyager-demo/<slug>` prefix. Reusable patterns
 (hero, cta, logos, testimonials, contact, faq) come from the `voyager-blocks`
-plugin via `voyager/<slug>`, and /patterns/ shows all of them.
+plugin via `voyager/<slug>`, and /pattern-gallery/ shows all of them.
 
 ## Block bindings
 
