@@ -520,3 +520,10 @@
 	padding: var(--wp--preset--spacing--3) var(--wp--preset--spacing--5);
 	border-bottom: 1px solid var(--wp--preset--color--border-1);
 }
+
+/* A cover block saved with a constrained layout also constrains its own shade,
+   which then stops short of the picture's edges. The shade always fills it. */
+.wp-block-cover.is-layout-constrained > .wp-block-cover__background {
+    max-width: none;
+    margin: 0 !important;
+}

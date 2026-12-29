@@ -696,7 +696,7 @@ function voyager_demo_token_sheet(): string {
 function voyager_demo_index(): array {
     return [
         ['/blocks/', 'blocks', 'Block gallery', 'Every block, live, with markup to copy.'],
-        ['/patterns/', 'blocks', 'Pattern gallery', 'Finished sections and pages to browse at desktop and phone width.'],
+        ['/pattern-gallery/', 'blocks', 'Pattern gallery', 'Finished sections and pages to browse at desktop and phone width.'],
         ['/block-bindings/', 'blocks', 'Block bindings', 'Ordinary text filled from live sources.'],
         ['/personalization-demo/', 'blocks', 'Personalized page', 'One page that changes with the visitor, the hour and the visit.'],
         ['/workflows/', 'orbit', 'Workflows', 'Five jobs, one step at a time.'],
@@ -1310,8 +1310,8 @@ const VOYAGER_DEMO_MOVED = [
     'results'                                  => '/showcase/pulse/',
     'blocks-extensions'                        => '/blocks/',
     'wp7-showcase'                             => '/blocks/',
-    'pattern-library'                          => '/patterns/',
-    'design-showcase'                          => '/patterns/',
+    'pattern-library'                          => '/pattern-gallery/',
+    'design-showcase'                          => '/pattern-gallery/',
     'binding-sources'                          => '/block-bindings/',
     'automation'                               => '/workflows/',
     'fleet'                                    => '/workflows/#release',

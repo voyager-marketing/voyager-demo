@@ -43,11 +43,10 @@
  * None of this is live: the demo-scoped public endpoint does not exist yet.
  * `recorded_from` is rendered per tool so no visitor has to guess.
  *
- * RE-RECORD BEFORE LAUNCH. The three demo payloads currently name
- * voyager-demo.test because that is where the build runs today; on
- * demo.voyagermark.com they must be captured again so permalinks and counts
- * match the live site. If the endpoint's envelope ever differs from
- * `{abilityVersion, data}` these go stale silently — the UI cannot detect that,
+ * RE-RECORD WHEN THE SITE MOVES ON. The three demo payloads were captured on
+ * demo.voyagermark.com on 2026-12-29. Capture them again after a theme or page
+ * change that makes them wrong. If the endpoint's envelope ever differs from
+ * `{abilityVersion, data}` these go stale silently: the UI cannot detect that,
  * only a re-record can.
  *
  * @package VoyagerDemo
@@ -61,17 +60,17 @@ return [
     [
         'slug'          => 'blocks_get_binding_sources',
         'family'        => 'blocks_*',
-        'recorded_from' => 'voyager-demo.test (local build)',
-        'recorded_at'   => '2026-07-27',
+        'recorded_from' => 'demo.voyagermark.com',
+        'recorded_at'   => '2026-12-29',
         'summary'       => __('Lists every block binding source on this site: core\'s, Voyager\'s, and any a plugin added.', 'voyager-demo'),
-        'why'           => __('A binding source is how a block gets its text from somewhere other than the post. An agent asks this first, so it only uses sources that exist. The last entry, voyager/pulse, is one this theme adds itself.', 'voyager-demo'),
+        'why'           => __('A binding source is how a block gets its text from somewhere other than the post. An agent asks this first, so it only uses sources that exist. One entry, voyager/pulse, is a source this theme adds itself.', 'voyager-demo'),
         'reads'         => __('The list of binding sources. No posts, settings or visitor data.', 'voyager-demo'),
         'request'       => [
             'tool' => 'blocks_get_binding_sources',
         ],
         'recorded' => <<<'JSON'
 {
-  "abilityVersion": "2.1.0",
+  "abilityVersion": "2.2.0",
   "data": {
     "sources": [
       { "name": "voyager/post-meta-text", "label": "Voyager Post Meta", "plugin": "voyager-blocks", "uses_context": ["postId"], "description": "Voyager binding source: Voyager Post Meta" },
@@ -90,9 +89,10 @@ return [
       { "name": "core/post-data", "label": "Post Data", "plugin": "wordpress-core", "uses_context": ["postId", "postType"], "description": "" },
       { "name": "core/post-meta", "label": "Post Meta", "plugin": "wordpress-core", "uses_context": ["postId", "postType"], "description": "" },
       { "name": "core/term-data", "label": "Term Data", "plugin": "wordpress-core", "uses_context": ["termId", "taxonomy"], "description": "" },
-      { "name": "voyager/pulse", "label": "Voyager Pulse", "plugin": "voyager-blocks", "uses_context": [], "description": "Voyager binding source: Voyager Pulse" }
+      { "name": "voyager/pulse", "label": "Voyager Pulse", "plugin": "voyager-blocks", "uses_context": [], "description": "Voyager binding source: Voyager Pulse" },
+      { "name": "remote-data/binding", "label": "Remote Data Blocks", "plugin": "unknown", "uses_context": ["remote-data-blocks/remoteData"], "description": "" }
     ],
-    "total": 17
+    "total": 18
   }
 }
 JSON,
@@ -133,60 +133,60 @@ JSON,
     [
         'slug'          => 'wp_list_posts',
         'family'        => 'wp_*',
-        'recorded_from' => 'voyager-demo.test (local build)',
-        'recorded_at'   => '2026-07-27',
+        'recorded_from' => 'demo.voyagermark.com',
+        'recorded_at'   => '2026-12-29',
         'summary'       => __('Finds posts of any type by status, taxonomy, field or date.', 'voyager-demo'),
-        'why'           => __('An agent that can list content can check it, refresh it and link it. This one asks for three of this site\'s demo pages. The answer also says how many there are in total, so a careful agent knows to ask for the next page.', 'voyager-demo'),
+        'why'           => __('An agent that can list content can check it, refresh it and link it. This one asks for the three demo pages changed most recently. The answer also says how many there are in total, so a careful agent knows to ask for the next page.', 'voyager-demo'),
         'reads'         => __('Published demo pages: titles, addresses, dates and excerpts.', 'voyager-demo'),
         'request'       => [
             'tool'      => 'wp_list_posts',
             'arguments' => [
                 'post_type' => 'vd_showcase',
                 'per_page'  => 3,
-                'orderby'   => 'menu_order',
-                'order'     => 'ASC',
+                'orderby'   => 'modified',
+                'order'     => 'DESC',
             ],
         ],
         'recorded' => <<<'JSON'
 {
-  "abilityVersion": "2.1.0",
+  "abilityVersion": "2.2.0",
   "data": {
     "posts": [
       {
-        "ID": 9,
-        "title": "Block Bindings",
-        "slug": "bindings",
+        "ID": 61,
+        "title": "Pulse",
+        "slug": "pulse",
         "status": "publish",
         "type": "vd_showcase",
-        "date": "2026-07-27 11:52:58",
-        "modified": "2026-07-27 16:59:32",
+        "date": "2026-08-05 13:19:29",
+        "modified": "2026-12-29 02:53:27",
         "author": 0,
-        "excerpt": "Every binding source on this install feeding standard core blocks — no shortcodes, no custom render callbacks, no hard-coded values.",
-        "permalink": "http://voyager-demo.test/showcase/bindings/"
+        "excerpt": "Numbers this site counts about itself, read from its own content.",
+        "permalink": "https://demo.voyagermark.com/showcase/pulse/"
       },
       {
-        "ID": 13,
-        "title": "Tech Ecosystem",
-        "slug": "tech-ecosystem",
+        "ID": 60,
+        "title": "Open source",
+        "slug": "open-source",
         "status": "publish",
         "type": "vd_showcase",
-        "date": "2026-07-27 11:52:58",
-        "modified": "2026-07-27 16:59:32",
+        "date": "2026-08-05 13:19:29",
+        "modified": "2026-12-29 02:53:24",
         "author": 0,
-        "excerpt": "The six pieces of the Voyager platform and how they actually connect — this is the literal deployment running the site you are on.",
-        "permalink": "http://voyager-demo.test/showcase/tech-ecosystem/"
+        "excerpt": "The parts of the suite you can take, use and change for free.",
+        "permalink": "https://demo.voyagermark.com/showcase/open-source/"
       },
       {
-        "ID": 5,
-        "title": "AI Agents",
-        "slug": "ai-agents",
+        "ID": 57,
+        "title": "Behind the build",
+        "slug": "behind-the-build",
         "status": "publish",
         "type": "vd_showcase",
-        "date": "2026-07-27 11:52:58",
-        "modified": "2026-07-27 16:59:32",
+        "date": "2026-08-05 13:19:29",
+        "modified": "2026-12-29 02:53:21",
         "author": 0,
-        "excerpt": "The agent fleet that operates this site — what each agent does, what depends on what, and where the humans stay in the loop.",
-        "permalink": "http://voyager-demo.test/showcase/ai-agents/"
+        "excerpt": "How this site is made, from the theme files to the live page.",
+        "permalink": "https://demo.voyagermark.com/showcase/behind-the-build/"
       }
     ],
     "total": 9,
@@ -200,8 +200,8 @@ JSON,
     [
         'slug'          => 'wp_get_theme_details',
         'family'        => 'wp_*',
-        'recorded_from' => 'voyager-demo.test (local build)',
-        'recorded_at'   => '2026-07-27',
+        'recorded_from' => 'demo.voyagermark.com',
+        'recorded_at'   => '2026-12-29',
         'summary'       => __('Lists the installed themes, with versions, parents and waiting updates.', 'voyager-demo'),
         'why'           => __('The site describes its own stack: voyager-block-theme as the parent, which brings structure and no colors, and voyager-demo on top, which brings the brand.', 'voyager-demo'),
         'reads'         => __('Theme names, versions and update status. No file contents.', 'voyager-demo'),
@@ -210,38 +210,51 @@ JSON,
         ],
         'recorded' => <<<'JSON'
 {
-  "abilityVersion": "2.1.0",
+  "abilityVersion": "2.2.0",
   "data": {
     "themes": [
       {
+        "slug": "ipsum",
+        "name": "Ipsum",
+        "version": "1.0",
+        "active": false,
+        "parent_theme": null,
+        "update_available": false,
+        "update_version": null,
+        "author": "the WordPress team",
+        "description": "Ipsum is a blank canvas built around the blogging experience, our proposal for what a default theme should be. Named&hellip;",
+        "template": "ipsum",
+        "status": "inactive"
+      },
+      {
         "slug": "voyager-block-theme",
         "name": "Voyager Block Theme",
-        "version": "2.0.1",
+        "version": "2.15.0",
         "active": false,
         "parent_theme": null,
         "update_available": false,
         "update_version": null,
         "author": "Voyager Marketing",
-        "description": "Structural canvas parent theme. Ships structural font-size and spacing scales but no color palette and no font families — child&hellip;",
+        "description": "Structural parent theme for Voyager client sites. Ships the layout, spacing, and type scales plus a set of block styles,&hellip;",
         "template": "voyager-block-theme",
         "status": "inactive"
       },
       {
         "slug": "voyager-demo",
         "name": "Voyager Demo",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "active": true,
         "parent_theme": "voyager-block-theme",
         "update_available": false,
         "update_version": null,
         "author": "Voyager Marketing",
-        "description": "Public showcase site for the Voyager plugin suite (Orbit, Blocks, Core). Sibling to voyagermark — this theme dogfoods every binding&hellip;",
+        "description": "The theme behind demo.voyagermark.com, where the Voyager plugin suite runs live: the block theme, Core, Blocks, Orbit and Voyager AI,&hellip;",
         "template": "voyager-block-theme",
         "status": "active"
       }
     ],
     "active_theme": "voyager-demo",
-    "total": 2
+    "total": 3
   }
 }
 JSON,
