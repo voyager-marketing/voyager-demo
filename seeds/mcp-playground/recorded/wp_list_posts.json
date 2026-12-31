@@ -1,0 +1,46 @@
+{
+  "abilityVersion": "2.2.0",
+  "data": {
+    "posts": [
+      {
+        "ID": 202,
+        "title": "Patterns",
+        "slug": "pattern-gallery",
+        "status": "publish",
+        "type": "page",
+        "date": "2026-12-29 02:45:36",
+        "modified": "2026-12-29 02:51:02",
+        "author": 1,
+        "excerpt": "",
+        "permalink": "https://demo.voyagermark.com/pattern-gallery/"
+      },
+      {
+        "ID": 217,
+        "title": "Voyager Blocks",
+        "slug": "blocks",
+        "status": "publish",
+        "type": "page",
+        "date": "2026-12-29 02:49:57",
+        "modified": "2026-12-29 02:50:18",
+        "author": 1,
+        "excerpt": "",
+        "permalink": "https://demo.voyagermark.com/suite/blocks/"
+      },
+      {
+        "ID": 69,
+        "title": "Contact",
+        "slug": "contact",
+        "status": "publish",
+        "type": "page",
+        "date": "2026-08-05 15:32:14",
+        "modified": "2026-12-29 02:49:29",
+        "author": 0,
+        "excerpt": "Get in touch with our team.",
+        "permalink": "https://demo.voyagermark.com/contact/"
+      }
+    ],
+    "total": 46,
+    "pages": 16,
+    "page": 1
+  }
+}

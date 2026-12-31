@@ -23,7 +23,7 @@ return [
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"textColor":"fg-4"} -->
-<p class="has-fg-4-color has-text-color">Every tool here only reads. Your browser sends a tool name to this site, and this site looks up the rest, so no private address or token is ever in the page.</p>
+<p class="has-fg-4-color has-text-color">Every tool here only reads, and only this demo site. Nothing you do here can change a page or reach a client.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:pattern {"slug":"voyager-demo/mcp-playground"} /-->

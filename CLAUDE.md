@@ -149,50 +149,37 @@ switch is wired at render time in functions.php (`vd-stage*` classes) over the
 same way: functions.php reads each pattern's markup from the registry and
 assets/js/open-blocks-copy.js reveals the buttons.
 
-### MCP playground — fixture vs live
+### MCP playground: live or recorded
 
-The playground has one switch. `VOYAGER_DEMO_MCP_ENDPOINT` (wp-config.php, or
-the `voyager_demo_mcp_endpoint` filter) is empty by default, which serves
-recorded responses; set it to the demo-scoped **public** endpoint and the same
-page starts proxying real calls. `VOYAGER_DEMO_MCP_TOKEN` is optional and
-becomes a bearer header. Never point either at the private MCP surface.
+The code is `inc/mcp-playground.php`, the page is `patterns/mcp-playground.php`,
+and the words and arguments are `seeds/mcp-playground/tools.php`.
 
-The browser never talks to the endpoint. It posts a tool name to this theme's
-own route (`POST /wp-json/voyager-demo/v1/mcp-playground`), which looks the
-slug up in the whitelist, supplies the arguments server-side, and either
-returns the fixture or proxies upstream — so no endpoint URL or token is ever
-in the page source. Public and unauthenticated by design, throttled to 12
-calls per address per minute.
+One value decides the mode: the `voyager_demo_mcp_endpoint` option, or the
+`VOYAGER_DEMO_MCP_ENDPOINT` constant, which wins when it is defined. Set it to
+the public playground endpoint for live calls. Delete the option (or define the
+constant as empty) for recorded answers. Never point it at the private MCP
+surface.
 
-The whitelist and the recorded payloads live in
-`seeds/mcp-playground/tools.php`. Every payload is real captured output, never
-an invented example, and comes from one of two places by design:
+- The endpoint speaks JSON-RPC 2.0 (`tools/list`, `tools/call`), takes no
+  credentials, and answers only a request whose `Origin` is this site.
+- `tools/list` decides which tools the page offers and supplies their titles and
+  annotations. A tool it stops serving disappears from the page.
+- The browser talks only to this theme's own routes, `POST
+  /wp-json/voyager-demo/v1/mcp-playground` and `/mcp-playground/sequence`. A
+  visitor may change only the arguments listed under `fields`, in live mode.
+- A failed live call is shown as a failure. It never falls back to a recording.
+- Limits: 12 calls a minute for each address here, and 20 a minute at the
+  endpoint, which all visitors share because the calls leave from this server.
+- The sequence makes two calls, then reads this site's Orbit audit log directly
+  and checks that both are in it.
 
-- **Three tools read this site's own registries and content**, so they are
-  recorded against the demo install and their requests carry no `site_id` — the
-  endpoint defaults to the calling site. The page describes itself, which is the
-  premise of the demo.
-- **`blocks_get_binding_stats` is recorded against v3.voyagermark.com** and
-  names it explicitly, because telemetry needs traffic and a freshly seeded demo
-  install honestly reports zeroes. The explainer says so on the page.
+Recordings live in `seeds/mcp-playground/recorded/`. Each is the endpoint's own
+answer to the `arguments` in tools.php. Never edit one by hand: record again and
+move `VOYAGER_DEMO_MCP_RECORDED_AT`.
 
-`arguments` is omitted entirely for tools that take none, so what the proxy puts
-on the wire is byte-identical to the request preview the page renders.
-
-**Re-record when the site moves on.** The three demo payloads were captured on
-demo.voyagermark.com on 2026-12-29. If the endpoint's envelope
-differs from `{abilityVersion, data}` they go stale silently and only a re-record
-catches it.
-
-Do not hand-edit a recorded payload to make it read better — it stops being
-evidence. Change the source and re-record.
-
-Frontend is the Interactivity API via a theme-owned script module
-(`assets/js/mcp-playground.js`), unbundled ESM through WordPress's import map —
-this theme has no npm pipeline. Read the header comments in that file and in
-`patterns/mcp-playground.php` before editing either: first-paint attributes are
-rendered in PHP on purpose, and selection is kept in store state rather than
-element context. Both choices are load-bearing.
+Read the header comments in `assets/js/mcp-playground.js` and the pattern before
+editing either. First-paint attributes are rendered in PHP on purpose, and
+selection is kept in store state and not in element context.
 
 ## Pattern library
 
