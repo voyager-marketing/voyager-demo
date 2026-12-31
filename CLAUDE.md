@@ -47,6 +47,7 @@ feature density that would feel obnoxious on a client site.
 - parts/             ← header / footer
 - patterns/          ← voyager-demo/* showcase patterns (PHP)
 - seeds/             ← vd_showcase seed content (wp voyager-demo seed-showcases)
+- design/            ← tokens.dtcg.json: what each palette color and font is for, read by the design guide ability. Same values as theme.json; change both together
 - design-system/     ← DS submodule (pinned tag; sync via wp voyager-demo sync-tokens — never edit contents)
 - assets/css/        ← custom stylesheets
 - assets/js/         ← custom scripts
