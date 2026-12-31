@@ -1,0 +1,34 @@
+{
+  "abilityVersion": "2.2.0",
+  "data": {
+    "status": "healthy",
+    "wp_version": "7.2",
+    "php_version": "8.2.37",
+    "theme": "Voyager Demo",
+    "theme_version": "0.2.0",
+    "active_plugins": 11,
+    "db_connected": true,
+    "memory_usage_mb": 20,
+    "memory_limit_mb": 128,
+    "cron_overdue": false,
+    "cron_disabled": true,
+    "cron_last_ran_secs": 0,
+    "cron_pending": 38,
+    "mu_plugins_writable": true,
+    "last_post_modified": "2026-12-29 02:53:27",
+    "wp_debug": true,
+    "updates_verdict": "credentialed",
+    "updates_blind": [],
+    "orbit_version": "1.169.0",
+    "php_errors_recent": 29,
+    "disk_free_mb": null,
+    "ssl_expiry_days": 75,
+    "wayfinder": {
+      "installed": false,
+      "version": null,
+      "manifest_hash": null,
+      "mcp_enabled": false
+    },
+    "checked_at": "2026-12-31T20:21:38+00:00"
+  }
+}

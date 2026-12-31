@@ -1,0 +1,56 @@
+{
+  "list": {
+    "abilityVersion": "2.2.0",
+    "data": {
+      "posts": [
+        {
+          "ID": 202,
+          "title": "Patterns",
+          "slug": "pattern-gallery",
+          "status": "publish",
+          "type": "page",
+          "date": "2026-12-29 02:45:36",
+          "modified": "2026-12-29 02:51:02",
+          "author": 1,
+          "excerpt": "",
+          "permalink": "https://demo.voyagermark.com/pattern-gallery/"
+        }
+      ],
+      "total": 46,
+      "pages": 46,
+      "page": 1
+    }
+  },
+  "get": {
+    "abilityVersion": "2.2.0",
+    "data": {
+      "post_id": 202,
+      "title": "Patterns",
+      "slug": "pattern-gallery",
+      "status": "publish",
+      "permalink": "https://demo.voyagermark.com/pattern-gallery/",
+      "post_type": "page",
+      "seo": {
+        "meta_title": "",
+        "meta_description": "Browse 188 ready-to-drop patterns including heroes, features, services, and testimonials. Rewrite and launch sections faster than ever.",
+        "focus_keyword": ""
+      }
+    }
+  },
+  "log": [
+    {
+      "id": 7284,
+      "occurred_at": "2026-12-31 20:21:41",
+      "tool": "voyager-orbit/get-post",
+      "tier": "read",
+      "status": "success"
+    },
+    {
+      "id": 7283,
+      "occurred_at": "2026-12-31 20:21:39",
+      "tool": "voyager-orbit/list-posts",
+      "tier": "read",
+      "status": "success"
+    }
+  ]
+}

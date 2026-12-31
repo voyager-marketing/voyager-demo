@@ -7,8 +7,8 @@
  * Block Types: core/group
  *
  * The secondary button points at the MCP playground, which ships in both
- * modes: real recorded responses until the demo-scoped endpoint exists, real
- * calls after. The small print below reflects whichever mode is configured
+ * modes: live calls when the public endpoint is set, real recorded answers
+ * when it is not. The small print below reflects whichever mode is configured
  * rather than making a claim that could go stale — same reasoning as
  * voyager_demo_binding_live() elsewhere in this theme.
  */
@@ -43,7 +43,7 @@ declare(strict_types=1);
 
     <?php if ('recorded' === voyager_demo_mcp_mode()) : ?>
     <!-- wp:paragraph {"align":"center","textColor":"fg-5","fontSize":"label","style":{"spacing":{"margin":{"top":"var:preset|spacing|40"}}}} -->
-    <p class="has-text-align-center has-fg-5-color has-text-color has-label-font-size" style="margin-top:var(--wp--preset--spacing--40)">The playground is open now and answers with real captured responses — the public endpoint behind it ships with first deploy.</p>
+    <p class="has-text-align-center has-fg-5-color has-text-color has-label-font-size" style="margin-top:var(--wp--preset--spacing--40)">The playground is answering with real recorded responses right now.</p>
     <!-- /wp:paragraph -->
     <?php endif; ?>
 

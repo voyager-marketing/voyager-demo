@@ -1,0 +1,48 @@
+{
+  "tools": [
+    {
+      "name": "wp_get_post",
+      "title": "WordPress Get Post",
+      "description": "Get WordPress post details by post_id, notion_id, or slug. Returns title, slug, status, permalink, and SEO meta. Pass include_meta=true or meta_keys to also return arbitrary post meta (custom fields, _voyager_*, ACF, etc.). Pass include_content=true to also return the post body as plain text in data.content, capped at content_max_chars (default 20000), with data.content_meta saying whether it was cut. The text is the stored block markup with tags removed: dynamic blocks, synced patterns, shortcodes and render-time filters are not expanded. If the body cannot be read, the post still comes back with content null and content_error.",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "destructiveHint": false
+      }
+    },
+    {
+      "name": "wp_score_seo",
+      "title": "WordPress Score SEO",
+      "description": "Analyze content against 18 RankMath-equivalent SEO checks. Returns 0-100 score with specific pass/fail items and fix suggestions.",
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "destructiveHint": false
+      }
+    },
+    {
+      "name": "wp_list_posts",
+      "title": "List Posts",
+      "description": "Query WordPress posts by type, status, taxonomy, meta, date range, and search keyword. Works on all hosts (no WP-CLI needed). Supports pagination.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "site_get_health",
+      "title": "Site Health",
+      "description": "Get site health diagnostics from Voyager Orbit. Returns PHP version, WP version, database status, disk usage, SSL certificate status, and recent error counts.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    }
+  ]
+}

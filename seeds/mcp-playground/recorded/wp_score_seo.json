@@ -1,0 +1,133 @@
+{
+  "abilityVersion": "2.2.0",
+  "data": {
+    "score": 35,
+    "passed": 7,
+    "failed": 13,
+    "total": 20,
+    "word_count": 37,
+    "kw_density": 5.41,
+    "checks": [
+      {
+        "name": "Keyword in title",
+        "pass": true,
+        "weight": 8,
+        "fix": null
+      },
+      {
+        "name": "Keyword in meta title",
+        "pass": false,
+        "weight": 5,
+        "fix": "Include \"drain cleaning\" in the SEO meta title"
+      },
+      {
+        "name": "Keyword in meta description",
+        "pass": false,
+        "weight": 5,
+        "fix": "Include \"drain cleaning\" in the meta description"
+      },
+      {
+        "name": "Keyword in URL/slug",
+        "pass": false,
+        "weight": 5,
+        "fix": "Set slug to \"drain-cleaning\""
+      },
+      {
+        "name": "Keyword in introduction",
+        "pass": true,
+        "weight": 5,
+        "fix": null
+      },
+      {
+        "name": "Keyword in content (2+ times)",
+        "pass": true,
+        "weight": 5,
+        "fix": null
+      },
+      {
+        "name": "Keyword in heading (H2-H6)",
+        "pass": true,
+        "weight": 4,
+        "fix": null
+      },
+      {
+        "name": "Meta title length (30-60 chars)",
+        "pass": false,
+        "weight": 3,
+        "fix": "Meta title is 0 chars (aim for 30-60)"
+      },
+      {
+        "name": "Content length (600+ words)",
+        "pass": false,
+        "weight": 10,
+        "fix": "Content is 37 words (need 600+)"
+      },
+      {
+        "name": "Meta description length (120-160)",
+        "pass": false,
+        "weight": 5,
+        "fix": "Meta description is 0 chars (aim for 120-160)"
+      },
+      {
+        "name": "Use of subheadings (2+)",
+        "pass": false,
+        "weight": 5,
+        "fix": "Add more subheadings (H2/H3) to break up content"
+      },
+      {
+        "name": "Image in content",
+        "pass": false,
+        "weight": 5,
+        "fix": "Add at least one image with keyword in the alt text"
+      },
+      {
+        "name": "Keyword in image alt text",
+        "pass": false,
+        "weight": 5,
+        "fix": "Add an image with alt text containing \"drain cleaning\""
+      },
+      {
+        "name": "Keyword density (0.5-2.5%)",
+        "pass": false,
+        "weight": 5,
+        "fix": "Keyword density is 5.41% (aim for 0.5-2.5%)"
+      },
+      {
+        "name": "External link (1+)",
+        "pass": false,
+        "weight": 5,
+        "fix": "Add at least one external link to a relevant authority source"
+      },
+      {
+        "name": "Internal link (1+)",
+        "pass": false,
+        "weight": 5,
+        "fix": "Add at least one internal link to another page on the site"
+      },
+      {
+        "name": "Content uses HTML formatting",
+        "pass": true,
+        "weight": 5,
+        "fix": null
+      },
+      {
+        "name": "Title word count (5-15)",
+        "pass": true,
+        "weight": 5,
+        "fix": null
+      },
+      {
+        "name": "Title has power word",
+        "pass": true,
+        "weight": 3,
+        "fix": null
+      },
+      {
+        "name": "Title has number",
+        "pass": false,
+        "weight": 2,
+        "fix": "Consider adding a number to the title (e.g., \"5 Ways...\", \"2026 Guide...\")"
+      }
+    ]
+  }
+}

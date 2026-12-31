@@ -168,7 +168,7 @@
 }
 
 .vd-mcp__summary {
-	margin: 0;
+	margin: 0 0 var(--wp--preset--spacing--2);
 	color: var(--wp--preset--color--fg-2);
 	font-size: var(--wp--preset--font-size--md);
 	line-height: 1.55;
@@ -239,9 +239,8 @@
 .vd-mcp__latency,
 .vd-mcp__idle {
 	margin: 0;
-	color: var(--wp--preset--color--fg-5);
-	font-family: var(--wp--preset--font-family--mono);
-	font-size: var(--wp--preset--font-size--micro);
+	color: var(--wp--preset--color--fg-4);
+	font-size: var(--wp--preset--font-size--sm);
 	line-height: 1.5;
 }
 
@@ -254,6 +253,113 @@
 	font-family: var(--wp--preset--font-family--mono);
 	font-size: var(--wp--preset--font-size--label);
 	line-height: 1.5;
+}
+
+.vd-mcp__hints {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--wp--preset--spacing--2) var(--wp--preset--spacing--5);
+	margin: var(--wp--preset--spacing--4) 0 0;
+	padding: 0;
+	color: var(--wp--preset--color--fg-4);
+	font-size: var(--wp--preset--font-size--sm);
+	list-style: none;
+}
+
+.vd-mcp__hints strong {
+	color: var(--wp--preset--color--fg-1);
+}
+
+.vd-mcp__fields {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+	gap: var(--wp--preset--spacing--4);
+}
+
+.vd-mcp__field {
+	display: grid;
+	align-content: start;
+	gap: var(--wp--preset--spacing--2);
+	margin: 0;
+}
+
+.vd-mcp__field--wide {
+	grid-column: 1 / -1;
+}
+
+.vd-mcp__field label {
+	color: var(--wp--preset--color--fg-3);
+	font-size: var(--wp--preset--font-size--sm);
+}
+
+.vd-mcp__field :is(input, select, textarea) {
+	width: 100%;
+	padding: var(--wp--preset--spacing--3);
+	border: 1px solid var(--wp--preset--color--border-strong);
+	border-radius: 6px;
+	background-color: var(--wp--preset--color--bg-inset);
+	color: var(--wp--preset--color--fg-1);
+	font: inherit;
+	font-size: var(--wp--preset--font-size--base);
+}
+
+.vd-mcp__highlights {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+	gap: var(--wp--preset--spacing--3);
+	margin: 0;
+}
+
+.vd-mcp__highlights dt {
+	color: var(--wp--preset--color--fg-4);
+	font-size: var(--wp--preset--font-size--sm);
+}
+
+.vd-mcp__highlights dd {
+	margin: 0;
+	color: var(--wp--preset--color--fg-1);
+	font-size: var(--wp--preset--font-size--md);
+	overflow-wrap: anywhere;
+}
+
+.vd-mcp__sequence {
+	margin-top: var(--wp--preset--spacing--8);
+	padding-top: var(--wp--preset--spacing--7);
+	border-top: 1px solid var(--wp--preset--color--border-hair);
+}
+
+.vd-mcp__title {
+	margin: 0 0 var(--wp--preset--spacing--3);
+}
+
+.vd-mcp__steps {
+	display: grid;
+	gap: var(--wp--preset--spacing--4);
+	margin: var(--wp--preset--spacing--5) 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.vd-mcp__steps li {
+	display: grid;
+	gap: var(--wp--preset--spacing--2);
+	min-width: 0;
+	padding: var(--wp--preset--spacing--4);
+	border: 1px solid var(--wp--preset--color--border-hair);
+	border-radius: 8px;
+	background-color: var(--wp--preset--color--bg-panel);
+	overflow-wrap: anywhere;
+}
+
+.vd-mcp__steps details,
+.vd-mcp__steps pre {
+	min-width: 0;
+}
+
+.vd-mcp__steps summary {
+	cursor: pointer;
+	color: var(--wp--preset--color--fg-3);
+	font-size: var(--wp--preset--font-size--sm);
 }
 
 /* ==========================================================================
@@ -526,4 +632,30 @@
 .wp-block-cover.is-layout-constrained > .wp-block-cover__background {
     max-width: none;
     margin: 0 !important;
+}
+
+/* The pack's two patterns over a background image name the `contrast` and
+   `base` presets, which this palette does not have, so their overlay painted
+   nothing and light text sat on a light picture. Here `contrast` is the page's
+   text colour and `base` its background, the pair those names stand for.
+   The outline button keeps this theme's own colours. !important matches the
+   preset classes WordPress would print. */
+[class*="vd-obs-for-"] .wp-block-cover {
+
+	.has-contrast-background-color {
+		background-color: var(--wp--preset--color--fg-1) !important;
+	}
+
+	&.has-base-color,
+	.has-base-color:not(.wp-element-button) {
+		color: var(--wp--preset--color--bg-canvas) !important;
+	}
+
+	.has-base-background-color {
+		background-color: var(--wp--preset--color--bg-canvas) !important;
+	}
+
+	.has-contrast-color {
+		color: var(--wp--preset--color--fg-1) !important;
+	}
 }

@@ -39,6 +39,41 @@ const format = ( template, ...values ) =>
 		String( template )
 	);
 
+/**
+ * POST to one of this site's own routes and return the parsed answer. Throws
+ * with the route's own message when the call failed.
+ *
+ * @param {string} url  Route URL.
+ * @param {Object} body Request body.
+ * @return {Promise<Object>} The answer.
+ */
+const post = async ( url, body ) => {
+	const response = await fetch( url, {
+		method: 'POST',
+		headers: { 'Content-Type': 'application/json' },
+		body: JSON.stringify( body ),
+	} );
+	const payload = await response.json();
+
+	if ( ! response.ok ) {
+		throw new Error( payload?.message || `HTTP ${ response.status }` );
+	}
+
+	return payload;
+};
+
+/**
+ * Drop the last answer. An answer left under a request that did not produce
+ * it would read as though it had.
+ */
+const clearAnswer = () => {
+	state.status = 'idle';
+	state.response = '';
+	state.highlights = [];
+	state.error = '';
+	state.latency = '';
+};
+
 const { state } = store( 'voyager-demo/mcp-playground', {
 	state: {
 		/** Whether the element's own tool is the selected one. */
@@ -57,24 +92,42 @@ const { state } = store( 'voyager-demo/mcp-playground', {
 		get hasNoError() {
 			return state.status !== 'error';
 		},
-		get hasNoLatency() {
-			return state.latency === '';
-		},
-		/** Idle copy under the response panel stays up until a call lands. */
+		/** The idle line stays up until a call lands. */
 		get hasResponseOrError() {
 			return state.status === 'done' || state.status === 'error';
 		},
 		get buttonLabel() {
 			return state.status === 'calling' ? state.callingLabel : state.runLabel;
 		},
+		get isSequenceCalling() {
+			return state.sequenceStatus === 'calling';
+		},
+		get sequenceButtonLabel() {
+			return state.isSequenceCalling ? state.callingLabel : state.sequenceLabel;
+		},
+		/**
+		 * The field's current value. Without this binding a re-render puts the
+		 * first-paint value back over what the visitor typed.
+		 */
+		get fieldValue() {
+			const { tool, field } = getContext();
+			return state.changed[ tool ]?.[ field ] ?? state.arguments[ tool ][ field ];
+		},
+		/** The JSON-RPC body this site sends for the panel's tool. */
+		get requestPreview() {
+			const { tool } = getContext();
+			const args = { ...state.arguments[ tool ], ...state.changed[ tool ] };
+			const params = { name: tool };
+
+			if ( Object.keys( args ).length ) {
+				params.arguments = args;
+			}
+
+			return JSON.stringify( { jsonrpc: '2.0', id: 1, method: 'tools/call', params }, null, 4 );
+		},
 	},
 
 	actions: {
-		/**
-		 * Switch tools. Clears the previous response rather than leaving it
-		 * under a different tool's request preview, which would read as
-		 * though that tool had returned it.
-		 */
 		select() {
 			const { tool } = getContext();
 
@@ -83,44 +136,45 @@ const { state } = store( 'voyager-demo/mcp-playground', {
 			}
 
 			state.selected = tool;
-			state.status = 'idle';
-			state.response = '';
-			state.error = '';
-			state.latency = '';
+			clearAnswer();
+		},
+
+		/** Take a visitor's change to one argument, keeping its type. */
+		setField( event ) {
+			const { tool, field } = getContext();
+			const { value } = event.target;
+			const isNumber = typeof state.arguments[ tool ][ field ] === 'number';
+
+			state.changed = {
+				...state.changed,
+				[ tool ]: { ...state.changed[ tool ], [ field ]: isNumber ? Number( value ) : value },
+			};
+			clearAnswer();
 		},
 
 		/**
-		 * Fire the selected tool against this site's own REST route. The
-		 * route decides recorded vs live; this action only reports what it
-		 * was told, and never claims a latency it did not measure.
+		 * Run the selected tool. The route decides live or recorded; this only
+		 * reports what it was told, and never a time it did not measure.
 		 */
 		*run() {
 			if ( state.status === 'calling' ) {
 				return;
 			}
 
+			clearAnswer();
 			state.status = 'calling';
-			state.response = '';
-			state.error = '';
-			state.latency = '';
 
 			const startedAt = performance.now();
 
 			try {
-				const response = yield fetch( state.endpoint, {
-					method: 'POST',
-					headers: { 'Content-Type': 'application/json' },
-					body: JSON.stringify( { tool: state.selected } ),
+				const payload = yield post( state.endpoint, {
+					tool: state.selected,
+					input: { ...state.changed[ state.selected ] },
 				} );
-
-				const payload = yield response.json();
 				const roundTrip = Math.round( performance.now() - startedAt );
 
-				if ( ! response.ok ) {
-					throw new Error( payload?.message || `HTTP ${ response.status }` );
-				}
-
 				state.response = JSON.stringify( payload.result, null, 2 );
+				state.highlights = payload.highlights;
 				state.latency =
 					payload.mode === 'live'
 						? format( state.liveLatency, payload.upstream_ms, roundTrip )
@@ -130,6 +184,32 @@ const { state } = store( 'voyager-demo/mcp-playground', {
 				state.error = `${ state.failedLabel } ${ error.message }`;
 				state.status = 'error';
 			}
+		},
+
+		/** Run the three-step sequence. */
+		*runSequence() {
+			if ( state.isSequenceCalling ) {
+				return;
+			}
+
+			state.sequenceStatus = 'calling';
+			state.sequenceSteps = [];
+			state.sequenceVerdict = '';
+			state.sequenceError = '';
+
+			try {
+				const payload = yield post( `${ state.endpoint }/sequence`, {} );
+
+				state.sequenceSteps = payload.steps.map( ( step ) => ( {
+					...step,
+					raw: JSON.stringify( step.raw, null, 2 ),
+				} ) );
+				state.sequenceVerdict = payload.verdict;
+			} catch ( error ) {
+				state.sequenceError = `${ state.failedLabel } ${ error.message }`;
+			}
+
+			state.sequenceStatus = 'idle';
 		},
 	},
 } );

@@ -28,8 +28,8 @@ recruitment; developer-evaluator landing pad.
 - [x] Demo navigation: top-nav + footer link to /showcases/
 - [x] Hero section: brand-on-brand intro that frames "what is Voyager"
 - [x] Live MCP playground link (voyager-mcp-server) — page shipped at
-      /mcp-playground/ (TK-2162); serves recorded responses until the
-      demo-scoped public endpoint exists, then one config value flips it live
+      /mcp-playground/ (TK-2162); one value switches it between live
+      calls to the public endpoint and recorded answers
 - [ ] Live AI ability inspector (Orbit AbilityBridge)
 - [ ] /platform overview page (already exists at /platform/, port over)
 
