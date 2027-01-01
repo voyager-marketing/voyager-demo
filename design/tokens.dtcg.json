@@ -1,0 +1,1125 @@
+{
+  "$description": "What each color in theme.json is for (DTCG 2025.10). The design guide ability reads it, so an agent building a page here knows the job of a color as well as its value. The values are the ones in theme.json: change both together.",
+  "$extensions": {
+    "com.voyagermark": {
+      "source": "design/tokens.dtcg.json",
+      "brand": {
+        "name": "Voyager",
+        "surface": "dark"
+      }
+    }
+  },
+  "color": {
+    "signal-ok": {
+      "500": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1804,
+            0.902,
+            0.6431
+          ],
+          "hex": "#2EE6A4"
+        },
+        "$extensions": {
+          "com.voyagermark": {
+            "role": "status",
+            "usage": "A metric moving the good way.",
+            "avoid": [
+              "decoration",
+              "status messages; use success"
+            ],
+            "wpTarget": "palette",
+            "wpSlugs": [
+              "signal-ok"
+            ],
+            "wpPresetSlugs": [
+              "signal-ok"
+            ]
+          }
+        }
+      }
+    },
+    "signal-down": {
+      "500": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            0.3529,
+            0.4314
+          ],
+          "hex": "#FF5A6E"
+        },
+        "$extensions": {
+          "com.voyagermark": {
+            "role": "status",
+            "usage": "A metric moving the bad way.",
+            "avoid": [
+              "decoration",
+              "status messages; use critical"
+            ],
+            "wpTarget": "palette",
+            "wpSlugs": [
+              "signal-down"
+            ],
+            "wpPresetSlugs": [
+              "signal-down"
+            ]
+          }
+        }
+      }
+    },
+    "practice": {
+      "marketing": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.902,
+            0.1922,
+            0.4784
+          ],
+          "hex": "#E6317A"
+        },
+        "$extensions": {
+          "com.voyagermark": {
+            "role": "decorative",
+            "usage": "Marks the theme on the suite pages: its line, dot or icon.",
+            "avoid": [
+              "a button or a link",
+              "text",
+              "a section that is not about the theme"
+            ],
+            "wpTarget": "palette",
+            "wpSlugs": [
+              "practice-marketing"
+            ],
+            "wpPresetSlugs": [
+              "practice-marketing"
+            ]
+          }
+        }
+      },
+      "seo": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1333,
+            0.7216,
+            0.9412
+          ],
+          "hex": "#22B8F0"
+        },
+        "$extensions": {
+          "com.voyagermark": {
+            "role": "decorative",
+            "usage": "Marks Core on the suite pages: its line, dot or icon.",
+            "avoid": [
+              "a button or a link",
+              "text",
+              "a section that is not about Core"
+            ],
+            "wpTarget": "palette",
+            "wpSlugs": [
+              "practice-seo"
+            ],
+            "wpPresetSlugs": [
+              "practice-seo"
+            ]
+          }
+        }
+      },
+      "wordpress": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6392,
+            0.4824,
+            1.0
+          ],
+          "hex": "#A37BFF"
+        },
+        "$extensions": {
+          "com.voyagermark": {
+            "role": "decorative",
+            "usage": "Marks Blocks on the suite pages: its line, dot or icon.",
+            "avoid": [
+              "a button or a link",
+              "text",
+              "a section that is not about Blocks"
+            ],
+            "wpTarget": "palette",
+            "wpSlugs": [
+              "practice-wordpress"
+            ],
+            "wpPresetSlugs": [
+              "practice-wordpress"
+            ]
+          }
+        }
+      },
+      "ai": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1804,
+            0.902,
+            0.6431
+          ],
+          "hex": "#2EE6A4"
+        },
+        "$extensions": {
+          "com.voyagermark": {
+            "role": "decorative",
+            "usage": "Marks AI on the suite pages: its line, dot or icon.",
+            "avoid": [
+              "a button or a link",
+              "text",
+              "a section that is not about AI"
+            ],
+            "wpTarget": "palette",
+            "wpSlugs": [
+              "practice-ai"
+            ],
+            "wpPresetSlugs": [
+              "practice-ai"
+            ]
+          }
+        }
+      },
+      "social": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9608,
+            0.6196,
+            0.1412
+          ],
+          "hex": "#F59E24"
+        },
+        "$extensions": {
+          "com.voyagermark": {
+            "role": "decorative",
+            "usage": "Marks Orbit on the suite pages: its line, dot or icon.",
+            "avoid": [
+              "a button or a link",
+              "text",
+              "a section that is not about Orbit"
+            ],
+            "wpTarget": "palette",
+            "wpSlugs": [
+              "practice-social"
+            ],
+            "wpPresetSlugs": [
+              "practice-social"
+            ]
+          }
+        }
+      },
+      "ads": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6,
+            0.7333,
+            0.0314
+          ],
+          "hex": "#99BB08"
+        },
+        "$extensions": {
+          "com.voyagermark": {
+            "role": "decorative",
+            "usage": "Reserved. No page uses it today.",
+            "avoid": [
+              "a button or a link",
+              "text"
+            ],
+            "wpTarget": "palette",
+            "wpSlugs": [
+              "practice-ads"
+            ],
+            "wpPresetSlugs": [
+              "practice-ads"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "semantic": {
+    "dark": {
+      "bg": {
+        "canvas": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0314,
+              0.0275,
+              0.102
+            ],
+            "hex": "#08071A"
+          },
+          "$extensions": {
+            "com.voyagermark": {
+              "role": "surface",
+              "usage": "Page ground and the default section surface.",
+              "wpTarget": "palette",
+              "wpSlugs": [
+                "bg-canvas"
+              ],
+              "wpPresetSlugs": [
+                "bg-canvas"
+              ]
+            }
+          }
+        },
+        "panel": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0549,
+              0.0471,
+              0.1412
+            ],
+            "hex": "#0E0C24"
+          },
+          "$extensions": {
+            "com.voyagermark": {
+              "role": "surface",
+              "usage": "Alternate section surface and bento tiles.",
+              "wpTarget": "palette",
+              "wpSlugs": [
+                "bg-panel"
+              ],
+              "wpPresetSlugs": [
+                "bg-panel"
+              ]
+            }
+          }
+        },
+        "raised": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0824,
+              0.0706,
+              0.1843
+            ],
+            "hex": "#15122F"
+          },
+          "$extensions": {
+            "com.voyagermark": {
+              "role": "surface",
+              "usage": "Raised elements inside a section.",
+              "avoid": [
+                "text or icon colour: it is a surface one step off the canvas"
+              ],
+              "wpTarget": "palette",
+              "wpSlugs": [
+                "bg-raised"
+              ],
+              "wpPresetSlugs": [
+                "bg-raised"
+              ]
+            }
+          }
+        },
+        "inset": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1098,
+              0.0941,
+              0.2314
+            ],
+            "hex": "#1C183B"
+          },
+          "$extensions": {
+            "com.voyagermark": {
+              "role": "surface",
+              "usage": "Inset wells, code and input fields.",
+              "wpTarget": "palette",
+              "wpSlugs": [
+                "bg-inset"
+              ],
+              "wpPresetSlugs": [
+                "bg-inset"
+              ]
+            }
+          }
+        }
+      },
+      "fg": {
+        "1": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9569,
+              0.949,
+              0.9804
+            ],
+            "hex": "#F4F2FA"
+          },
+          "$extensions": {
+            "com.voyagermark": {
+              "role": "text",
+              "usage": "Headings and primary copy.",
+              "pairsWith": [
+                "{semantic.dark.bg.canvas}",
+                "{semantic.dark.bg.panel}"
+              ],
+              "minContrast": 4.5,
+              "wpTarget": "palette",
+              "wpSlugs": [
+                "fg-1"
+              ],
+              "wpPresetSlugs": [
+                "fg-1"
+              ]
+            }
+          }
+        },
+        "2": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.902,
+              0.8902,
+              0.949
+            ],
+            "hex": "#E6E3F2"
+          },
+          "$extensions": {
+            "com.voyagermark": {
+              "role": "text",
+              "usage": "Body copy.",
+              "pairsWith": [
+                "{semantic.dark.bg.canvas}",
+                "{semantic.dark.bg.panel}"
+              ],
+              "minContrast": 4.5,
+              "wpTarget": "palette",
+              "wpSlugs": [
+                "fg-2"
+              ],
+              "wpPresetSlugs": [
+                "fg-2"
+              ]
+            }
+          }
+        },
+        "3": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.7804,
+              0.7647,
+              0.8549
+            ],
+            "hex": "#C7C3DA"
+          },
+          "$extensions": {
+            "com.voyagermark": {
+              "role": "text",
+              "usage": "Secondary copy, captions, and a flat metric (signal-flat).",
+              "pairsWith": [
+                "{semantic.dark.bg.canvas}",
+                "{semantic.dark.bg.panel}"
+              ],
+              "minContrast": 4.5,
+              "wpTarget": "palette",
+              "wpSlugs": [
+                "fg-3",
+                "signal-flat"
+              ],
+              "wpPresetSlugs": [
+                "fg-3",
+                "signal-flat"
+              ]
+            }
+          }
+        },
+        "4": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.5765,
+              0.5569,
+              0.6824
+            ],
+            "hex": "#938EAE"
+          },
+          "$extensions": {
+            "com.voyagermark": {
+              "role": "text",
+              "usage": "Metadata and instrument labels. A label must never be the only place a fact appears.",
+              "pairsWith": [
+                "{semantic.dark.bg.canvas}",
+                "{semantic.dark.bg.panel}"
+              ],
+              "minContrast": 4.5,
+              "wpTarget": "palette",
+              "wpSlugs": [
+                "fg-4"
+              ],
+              "wpPresetSlugs": [
+                "fg-4"
+              ]
+            }
+          }
+        },
+        "5": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.3843,
+              0.3686,
+              0.4863
+            ],
+            "hex": "#625E7C"
+          },
+          "$extensions": {
+            "com.voyagermark": {
+              "role": "text",
+              "usage": "Disabled states and decorative marks.",
+              "avoid": [
+                "body copy",
+                "any text a reader needs"
+              ],
+              "wpTarget": "palette",
+              "wpSlugs": [
+                "fg-5"
+              ],
+              "wpPresetSlugs": [
+                "fg-5"
+              ]
+            }
+          }
+        }
+      },
+      "border": {
+        "1": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.2039,
+              0.1765,
+              0.3529
+            ],
+            "hex": "#342D5A"
+          },
+          "$extensions": {
+            "com.voyagermark": {
+              "role": "border",
+              "usage": "Default borders.",
+              "wpTarget": "palette",
+              "wpSlugs": [
+                "border-1"
+              ],
+              "wpPresetSlugs": [
+                "border-1"
+              ]
+            }
+          }
+        },
+        "hair": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1529,
+              0.1333,
+              0.2824
+            ],
+            "hex": "#272248"
+          },
+          "$extensions": {
+            "com.voyagermark": {
+              "role": "border",
+              "usage": "Dividers and the 1px bento gap.",
+              "wpTarget": "palette",
+              "wpSlugs": [
+                "border-hair"
+              ],
+              "wpPresetSlugs": [
+                "border-hair"
+              ]
+            }
+          }
+        },
+        "strong": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.2745,
+              0.2431,
+              0.4588
+            ],
+            "hex": "#463E75"
+          },
+          "$extensions": {
+            "com.voyagermark": {
+              "role": "border",
+              "usage": "Emphasised borders and input outlines.",
+              "wpTarget": "palette",
+              "wpSlugs": [
+                "border-strong"
+              ],
+              "wpPresetSlugs": [
+                "border-strong"
+              ]
+            }
+          }
+        }
+      },
+      "accent": {
+        "base": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.6078,
+              0.0902,
+              0.3137
+            ],
+            "hex": "#9B1750"
+          },
+          "$extensions": {
+            "com.voyagermark": {
+              "role": "action",
+              "usage": "Fill only: primary buttons and brand fills.",
+              "avoid": [
+                "text or icons on bg-canvas: 2.49:1, below AA even for large text; use accent-bright"
+              ],
+              "pairsWith": [
+                "{semantic.dark.accent.fgOn}"
+              ],
+              "minContrast": 4.5,
+              "wpTarget": "palette",
+              "wpSlugs": [
+                "accent"
+              ],
+              "wpPresetSlugs": [
+                "accent"
+              ]
+            }
+          }
+        },
+        "strong": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.4863,
+              0.0588,
+              0.2471
+            ],
+            "hex": "#7C0F3F"
+          },
+          "$extensions": {
+            "com.voyagermark": {
+              "role": "action",
+              "usage": "Hover and pressed state of an accent fill.",
+              "pairsWith": [
+                "{semantic.dark.accent.fgOn}"
+              ],
+              "minContrast": 4.5,
+              "wpTarget": "palette",
+              "wpSlugs": [
+                "accent-strong"
+              ],
+              "wpPresetSlugs": [
+                "accent-strong"
+              ]
+            }
+          }
+        },
+        "bright": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.902,
+              0.1922,
+              0.4784
+            ],
+            "hex": "#E6317A"
+          },
+          "$extensions": {
+            "com.voyagermark": {
+              "role": "accent",
+              "usage": "Accent icons, glows and an outline button's label. Text on bg-canvas and bg-panel only; on bg-raised and bg-inset only at 24px and up.",
+              "pairsWith": [
+                "{semantic.dark.bg.canvas}"
+              ],
+              "minContrast": 4.5,
+              "wpTarget": "palette",
+              "wpSlugs": [
+                "accent-bright"
+              ],
+              "wpPresetSlugs": [
+                "accent-bright"
+              ],
+              "avoid": [
+                "a button fill under white text: 4.13:1, below AA; use accent"
+              ]
+            }
+          }
+        },
+        "fgOn": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "hex": "#FFFFFF"
+          },
+          "$extensions": {
+            "com.voyagermark": {
+              "role": "text",
+              "usage": "Text and icons on an accent fill.",
+              "pairsWith": [
+                "{semantic.dark.accent.base}",
+                "{semantic.dark.accent.strong}"
+              ],
+              "minContrast": 4.5,
+              "wpTarget": "palette",
+              "wpSlugs": [
+                "accent-fg-on"
+              ],
+              "wpPresetSlugs": [
+                "accent-fg-on"
+              ]
+            }
+          }
+        }
+      },
+      "accent2": {
+        "base": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.5451,
+              0.3608,
+              0.9647
+            ],
+            "hex": "#8B5CF6"
+          },
+          "$extensions": {
+            "com.voyagermark": {
+              "role": "ambient",
+              "usage": "Glows, gradient stops and ambient light.",
+              "avoid": [
+                "text colour",
+                "a primary control"
+              ],
+              "pairsWith": [
+                "{semantic.dark.bg.canvas}"
+              ],
+              "minContrast": 3,
+              "wpTarget": "palette",
+              "wpSlugs": [
+                "accent-2"
+              ],
+              "wpPresetSlugs": [
+                "accent-2"
+              ]
+            }
+          }
+        },
+        "strong": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.4471,
+              0.2196,
+              0.8667
+            ],
+            "hex": "#7238DD"
+          },
+          "$extensions": {
+            "com.voyagermark": {
+              "role": "ambient",
+              "usage": "The deeper stop of an ambient gradient.",
+              "avoid": [
+                "text colour",
+                "a primary control"
+              ],
+              "pairsWith": [
+                "{semantic.dark.bg.canvas}"
+              ],
+              "minContrast": 3,
+              "wpTarget": "palette",
+              "wpSlugs": [
+                "accent-2-strong"
+              ],
+              "wpPresetSlugs": [
+                "accent-2-strong"
+              ]
+            }
+          }
+        }
+      },
+      "link": {
+        "base": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1333,
+              0.7216,
+              0.9412
+            ],
+            "hex": "#22B8F0"
+          },
+          "$extensions": {
+            "com.voyagermark": {
+              "role": "action",
+              "usage": "Inline links. Links stay cyan.",
+              "pairsWith": [
+                "{semantic.dark.bg.canvas}",
+                "{semantic.dark.bg.panel}"
+              ],
+              "minContrast": 4.5,
+              "wpTarget": "palette",
+              "wpSlugs": [
+                "link",
+                "info"
+              ],
+              "wpPresetSlugs": [
+                "link",
+                "info"
+              ]
+            }
+          }
+        },
+        "hover": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.3608,
+              0.8314,
+              0.9647
+            ],
+            "hex": "#5CD4F6"
+          },
+          "$extensions": {
+            "com.voyagermark": {
+              "role": "action",
+              "usage": "Inline link hover.",
+              "pairsWith": [
+                "{semantic.dark.bg.canvas}",
+                "{semantic.dark.bg.panel}"
+              ],
+              "minContrast": 4.5,
+              "wpTarget": "palette",
+              "wpSlugs": [
+                "link-hover"
+              ],
+              "wpPresetSlugs": [
+                "link-hover"
+              ]
+            }
+          }
+        }
+      },
+      "warn": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9608,
+            0.6196,
+            0.1412
+          ],
+          "hex": "#F59E24"
+        },
+        "$extensions": {
+          "com.voyagermark": {
+            "role": "status",
+            "usage": "Warning messages.",
+            "avoid": [
+              "a metric direction; use signal-*"
+            ],
+            "pairsWith": [
+              "{semantic.dark.bg.canvas}",
+              "{semantic.dark.bg.panel}"
+            ],
+            "minContrast": 4.5,
+            "wpTarget": "palette",
+            "wpSlugs": [
+              "warn"
+            ],
+            "wpPresetSlugs": [
+              "warn"
+            ]
+          }
+        }
+      },
+      "success": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1686,
+            0.7765,
+            0.4706
+          ],
+          "hex": "#2BC678"
+        },
+        "$extensions": {
+          "com.voyagermark": {
+            "role": "status",
+            "usage": "Success messages.",
+            "avoid": [
+              "a metric direction; use signal-ok"
+            ],
+            "pairsWith": [
+              "{semantic.dark.bg.canvas}",
+              "{semantic.dark.bg.panel}"
+            ],
+            "minContrast": 4.5,
+            "wpTarget": "palette",
+            "wpSlugs": [
+              "success"
+            ],
+            "wpPresetSlugs": [
+              "success"
+            ]
+          }
+        }
+      },
+      "critical": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            0.302,
+            0.4275
+          ],
+          "hex": "#FF4D6D"
+        },
+        "$extensions": {
+          "com.voyagermark": {
+            "role": "status",
+            "usage": "Error messages.",
+            "avoid": [
+              "a metric direction; use signal-down"
+            ],
+            "pairsWith": [
+              "{semantic.dark.bg.canvas}",
+              "{semantic.dark.bg.panel}"
+            ],
+            "minContrast": 4.5,
+            "wpTarget": "palette",
+            "wpSlugs": [
+              "critical"
+            ],
+            "wpPresetSlugs": [
+              "critical"
+            ]
+          }
+        }
+      },
+      "field": {
+        "bg": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0314,
+              0.0275,
+              0.102
+            ],
+            "hex": "#08071A"
+          },
+          "$extensions": {
+            "com.voyagermark": {
+              "role": "decorative",
+              "usage": "ASCII field background.",
+              "avoid": [
+                "text"
+              ],
+              "wpTarget": "palette",
+              "wpSlugs": [
+                "field-bg"
+              ],
+              "wpPresetSlugs": [
+                "field-bg"
+              ]
+            }
+          }
+        },
+        "dim": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.7804,
+              0.7647,
+              0.8549
+            ],
+            "hex": "#C7C3DA"
+          },
+          "$extensions": {
+            "com.voyagermark": {
+              "role": "decorative",
+              "usage": "ASCII field glyphs, dim.",
+              "avoid": [
+                "text"
+              ],
+              "wpTarget": "palette",
+              "wpSlugs": [
+                "field-dim"
+              ],
+              "wpPresetSlugs": [
+                "field-dim"
+              ]
+            }
+          }
+        },
+        "mid": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.6392,
+              0.4824,
+              1.0
+            ],
+            "hex": "#A37BFF"
+          },
+          "$extensions": {
+            "com.voyagermark": {
+              "role": "decorative",
+              "usage": "ASCII field glyphs, mid.",
+              "avoid": [
+                "text"
+              ],
+              "wpTarget": "palette",
+              "wpSlugs": [
+                "field-mid"
+              ],
+              "wpPresetSlugs": [
+                "field-mid"
+              ]
+            }
+          }
+        },
+        "hot": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.4471,
+              0.2196,
+              0.8667
+            ],
+            "hex": "#7238DD"
+          },
+          "$extensions": {
+            "com.voyagermark": {
+              "role": "decorative",
+              "usage": "ASCII field glyphs, hot.",
+              "avoid": [
+                "text"
+              ],
+              "wpTarget": "palette",
+              "wpSlugs": [
+                "field-hot"
+              ],
+              "wpPresetSlugs": [
+                "field-hot"
+              ]
+            }
+          }
+        },
+        "accent": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.902,
+              0.1922,
+              0.4784
+            ],
+            "hex": "#E6317A"
+          },
+          "$extensions": {
+            "com.voyagermark": {
+              "role": "decorative",
+              "usage": "ASCII field accent glyphs, within the accent budget.",
+              "avoid": [
+                "text"
+              ],
+              "wpTarget": "palette",
+              "wpSlugs": [
+                "field-accent"
+              ],
+              "wpPresetSlugs": [
+                "field-accent"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "typography": {
+    "family": {
+      "$type": "fontFamily",
+      "display": {
+        "$value": [
+          "Space Grotesk",
+          "Helvetica Neue",
+          "Arial",
+          "sans-serif"
+        ]
+      },
+      "body": {
+        "$value": [
+          "Inter",
+          "Helvetica Neue",
+          "Arial",
+          "sans-serif"
+        ]
+      },
+      "mono": {
+        "$value": [
+          "JetBrains Mono",
+          "ui-monospace",
+          "SFMono-Regular",
+          "Menlo",
+          "Consolas",
+          "monospace"
+        ]
+      }
+    }
+  }
+}
